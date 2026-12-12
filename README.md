@@ -1,7 +1,5 @@
 # Holonomic Gradient Method for the Joint Distribution of Gaussian Quadratic Forms
 
-**Author / 著者**　[satoof2](https://github.com/satoof2)
-
 [English paper (PDF)](paper/en/main.pdf) · [English source](paper/en/main.md) · [日本語論文 (PDF)](paper/ja/main.pdf) · [日本語原稿](paper/ja/main.md)
 
 ## Why compute a joint distribution?
