@@ -1,6 +1,8 @@
 # Holonomic Gradient Method for the Joint Distribution of Gaussian Quadratic Forms
 
-**Abstract.** When two tests use the same sample and either can trigger rejection, calibrating the overall significance level requires the probability that both statistics lie at or below their critical values. We develop a holonomic gradient method for evaluating the joint cumulative distribution function of the squared norm and a positive definite quadratic form of a standard Gaussian vector as both thresholds vary. We construct a rational differential system with three state variables per distinct eigenvalue of the second form and prove complete integrability after eliminating a linear constraint. At an interior singular boundary, continuity leaves a local degree of freedom. Weighted direction densities supply the missing data. Numerical experiments separate initialization and transport costs and examine how the direction of transport affects error amplification.
+satoof2
+
+**Abstract.** When two tests use the same sample and either can trigger rejection, calibrating the overall significance level requires the probability that both statistics lie at or below their critical values. In the centered Gaussian case, we give a natural extension of the holonomic gradient method of Koyama and Takemura (2016) from one threshold to two. We evaluate the joint distribution function of the squared norm and a positive definite quadratic form of the same standard Gaussian vector as both thresholds vary. We construct a rational differential system with three state variables per distinct eigenvalue of the second form and prove complete integrability after eliminating a linear constraint. At an interior singular boundary, continuity leaves a local degree of freedom. Weighted direction densities supply the missing data. Numerical experiments separate initialization and transport costs and examine how the direction of transport affects error amplification.
 
 ## 1. Introduction
 
@@ -20,7 +22,9 @@ Theorem 1 specifies the state and its derivatives in both thresholds. Theorem 2 
 
 ## 2. Related work
 
-Shephard [1] inverts the joint characteristic function of two Gaussian quadratic forms. Koyama and Takemura [2] use a radial system for a single weighted sum. Our two thresholds share the same Gaussian coordinates. We use the Dirichlet spline representation [3,4]. In fact, substituting the shifted parameter $a+e_i$ into [3, Theorem 3.1] and integrating by parts gives (4). Differentiating the scalar inversion formula [5] with respect to a knot also yields (5). The contribution here lies in coupling the direction equations to threshold derivatives and specifying data for transport between sectors.
+Shephard [1] inverts the joint characteristic function of two Gaussian quadratic forms. Koyama and Takemura [2] use radial transport to compute the distribution function of a weighted sum of independent noncentral chi-square variables. Their central case includes the marginal distribution of $Y$. Since $Y\ge\lambda_{\min}(B)X$, we recover this one-threshold problem whenever $y\le\lambda_{\min}(B)x$, where $F(x,y)=\Pr(Y\le y)$. For $\lambda_{\min}(B)x<y<\lambda_{\max}(B)x$, both constraints matter. We extend the method to transport the joint probability in both thresholds.
+
+We use the Dirichlet spline representation [3,4]. In fact, substituting the shifted parameter $a+e_i$ into [3, Theorem 3.1] and integrating by parts gives (4). Differentiating the scalar inversion formula [5] with respect to a knot also yields (5). The contribution here lies in coupling the direction equations to threshold derivatives and specifying data for transport between sectors.
 
 ## 3. Model and direction decomposition
 
@@ -368,7 +372,7 @@ The finite system moves both thresholds and identifies additional data sufficien
 ## References
 
 1. N. G. Shephard. [Numerical Integration Rules for Multivariate Inversions](https://shephard.scholars.harvard.edu/sites/g/files/omnuum7741/files/numer91.pdf), §4.
-2. T. Koyama and A. Takemura. [Holonomic gradient method for distribution function of a weighted sum of noncentral chi-square random variables](https://arxiv.org/abs/1503.00378).
+2. T. Koyama and A. Takemura (2016). [Holonomic gradient method for distribution function of a weighted sum of noncentral chi-square random variables](https://doi.org/10.1007/s00180-015-0625-3). *Computational Statistics* **31**(4), 1645–1659. [Preprint](https://arxiv.org/abs/1503.00378).
 3. E. Neuman and P. J. Van Fleet. [Moments of Dirichlet Splines and Their Applications to Hypergeometric Functions](https://arxiv.org/abs/math/9310222), Theorem 3.1.
 4. C. F. Dunkl et al. [Real numerical shadow and generalized B-splines](https://arxiv.org/abs/1409.4941).
 5. J. P. Imhof. [Computing the distribution of quadratic forms in normal variables](https://doi.org/10.1093/biomet/48.3-4.419), §3.

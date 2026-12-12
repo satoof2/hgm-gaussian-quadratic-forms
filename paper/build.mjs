@@ -4,7 +4,9 @@ import {pathToFileURL} from 'node:url'
 import {marked} from 'marked'
 import katex from 'katex'
 import puppeteer from 'puppeteer-core'
+import { PDFDocument } from 'pdf-lib'
 
+const { author } = JSON.parse(fs.readFileSync('package.json', 'utf8'))
 const chrome = process.env.CHROME_PATH || (process.platform === 'darwin'
   ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : '/usr/bin/chromium')
 const browser = await puppeteer.launch({executablePath:chrome, headless:true})
@@ -26,12 +28,14 @@ li{margin-bottom:4pt}
 code{font:0.89em Menlo,monospace;overflow-wrap:anywhere;color:#134f55}
 table:last-of-type th:nth-child(2){width:49%}
 p:has(+table){break-after:avoid}
-h1{text-wrap:balance}
+h1{text-wrap:balance;margin-bottom:6pt}
+h1 + p {margin:0 0 10pt; font:600 11pt Arial,sans-serif; color:#116f6a; break-after:avoid}
 `
 let formulas
 try {
 for (const lang of ['en','ja']) {
  const md=fs.readFileSync(lang+'/main.md','utf8')
+ if (md.split('\n')[2] !== author) throw Error('Author mismatch in ' + lang + '/main.md')
  const math=[], displays=[]
  const src=md.replace(/\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g,(_,block,inline)=>{
    if(block) displays.push(block)
@@ -57,8 +61,11 @@ for (const lang of ['en','ja']) {
    return document.body.scrollWidth
  })
  if(width>643)throw Error('Overflow '+width)
- await page.pdf({path:lang+'/main.pdf',format:'A4',preferCSSPageSize:true,printBackground:true,
+ const bytes = await page.pdf({format:'A4',preferCSSPageSize:true,printBackground:true,
   displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="font:9px Arial;color:#426575;margin:0 20mm;width:100%">GAUSSIAN QUADRATIC FORMS &nbsp; / &nbsp; '+lang.toUpperCase()+'<span class="pageNumber" style="float:right"></span></div>'})
+ const pdf = await PDFDocument.load(bytes, {updateMetadata: false})
+ pdf.setAuthor(author)
+ fs.writeFileSync(lang+'/main.pdf', await pdf.save())
  console.log(lang,displays.length,'displays')
  await page.close()
 }

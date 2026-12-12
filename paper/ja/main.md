@@ -1,6 +1,8 @@
 # ガウス二次形式の同時分布に対するホロノミック勾配法
 
-**要旨**　同じ標本から二つの検定統計量を計算し、どちらかが棄却点を超えたときに帰無仮説を棄却する。検定全体の有意水準を定めるには、二つの統計量がともに棄却点以下となる確率が必要である。本稿では、標準ガウスベクトルの二乗ノルムと正定値二次形式の同時分布関数を、二つの閾値を変えながら計算するホロノミック勾配法を与える。第二形式の相異なる固有値ごとに3成分を用いる有理係数の微分系を構成し、線形制約の消去後に完全可積分性を証明する。内部の特異境界では連続性だけでは接続が一意に決まらないことを示し、重み付き方向密度から不足する情報を補う。数値実験では初期化と輸送の費用を分け、輸送方向による誤差増幅の違いを調べる。
+satoof2
+
+**要旨**　同じ標本から二つの検定統計量を計算し、どちらかが棄却点を超えたときに帰無仮説を棄却する。検定全体の有意水準を定めるには、二つの統計量がともに棄却点以下となる確率が必要である。本稿では、Koyama と Takemura（2016）のホロノミック勾配法の自然な拡張として、中心ガウスの場合に閾値を一つから二つに増やす。同じ標準ガウスベクトルの二乗ノルムと正定値二次形式について、両方の閾値を動かしながら同時分布関数を計算する。第二形式の相異なる固有値ごとに3成分を用いる有理係数の微分系を構成し、線形制約の消去後に完全可積分性を証明する。内部の特異境界では連続性だけでは接続が一意に決まらないことを示し、重み付き方向密度から不足する情報を補う。数値実験では初期化と輸送の費用を分け、輸送方向による誤差増幅の違いを調べる。
 
 ## 1. はじめに
 
@@ -20,7 +22,9 @@ $$
 
 ## 2. 先行研究
 
-Shephard [1] は二つのガウス二次形式の同時特性関数を反転した。Koyama と Takemura [2] は単一の重み付き和を半径方向に輸送した。本稿では二つの閾値が同じガウス座標を共有する。方向分解には Dirichlet スプラインの理論 [3,4] を使う。式 (4) は [3, Theorem 3.1] で形状を $a+e_i$ として部分積分すれば得られ、式 (5) は一変量反転式 [5] の節点微分からも導ける。ここでは方向の方程式と閾値微分を結合し、領域間の輸送に必要なデータを明示する。
+Shephard [1] は二つのガウス二次形式の同時特性関数を反転した。Koyama と Takemura [2] は、独立な非心カイ二乗変数の重み付き和の分布関数を放射方向の輸送によって計算した。非心度をすべてゼロとした場合に、本稿の $Y$ の周辺分布が含まれる。実際、$Y\ge\lambda_{\min}(B)X$ なので、$y\le\lambda_{\min}(B)x$ では $F(x,y)=\Pr(Y\le y)$ となり、閾値が一つの問題に帰着する。$\lambda_{\min}(B)x<y<\lambda_{\max}(B)x$ では両方の制約が効くため、本稿では二つの閾値に沿って同時確率を輸送できるように手法を拡張する。
+
+方向分解には Dirichlet スプラインの理論 [3,4] を使う。式 (4) は [3, Theorem 3.1] で形状を $a+e_i$ として部分積分すれば得られ、式 (5) は一変量反転式 [5] の節点微分からも導ける。ここでは方向の方程式と閾値微分を結合し、領域間の輸送に必要なデータを明示する。
 
 ## 3. 設定と記号
 
@@ -449,7 +453,7 @@ $$
 ## 参考文献
 
 1. N. G. Shephard. [Numerical Integration Rules for Multivariate Inversions](https://shephard.scholars.harvard.edu/sites/g/files/omnuum7741/files/numer91.pdf), §4.
-2. T. Koyama and A. Takemura. [Holonomic gradient method for distribution function of a weighted sum of noncentral chi-square random variables](https://arxiv.org/abs/1503.00378).
+2. T. Koyama and A. Takemura (2016). [Holonomic gradient method for distribution function of a weighted sum of noncentral chi-square random variables](https://doi.org/10.1007/s00180-015-0625-3). *Computational Statistics* **31**(4), 1645–1659. [Preprint](https://arxiv.org/abs/1503.00378).
 3. E. Neuman and P. J. Van Fleet. [Moments of Dirichlet Splines and Their Applications to Hypergeometric Functions](https://arxiv.org/abs/math/9310222), Theorem 3.1.
 4. C. F. Dunkl et al. [Real numerical shadow and generalized B-splines](https://arxiv.org/abs/1409.4941).
 5. J. P. Imhof. [Computing the distribution of quadratic forms in normal variables](https://doi.org/10.1093/biomet/48.3-4.419), §3.

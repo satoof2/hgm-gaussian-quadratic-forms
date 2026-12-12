@@ -1,5 +1,7 @@
 # Holonomic Gradient Method for the Joint Distribution of Gaussian Quadratic Forms
 
+**Author / 著者**　[satoof2](https://github.com/satoof2)
+
 [English paper (PDF)](paper/en/main.pdf) · [English source](paper/en/main.md) · [日本語論文 (PDF)](paper/ja/main.pdf) · [日本語原稿](paper/ja/main.md)
 
 ## Why compute a joint distribution?
@@ -13,6 +15,8 @@ Consider two statistics of a standard Gaussian vector G. The first sums the squa
 The overall rejection probability is 1 − F(x, y). In the [four-dimensional example](examples/joint_test.py) with B = diag(1, 1, 3, 3), setting both tests to 5% gives an overall level of **6.94%**. Setting each to about **3.54%** brings the overall level to 5%.
 
 Finding such critical values requires evaluating the same joint distribution at multiple points. The holonomic gradient method (HGM) carries the probability and auxiliary quantities from one point to the next by solving differential equations. The implementation takes the distinct eigenvalues of B and their multiplicities.
+
+In the centered Gaussian case, this is a natural extension of the HGM of [Koyama and Takemura (2016)](https://doi.org/10.1007/s00180-015-0625-3) from the distribution of one weighted sum of chi-square variables to the joint distribution of two quadratic forms sharing the same Gaussian vector.
 
 **Main results.** Theorem 1 gives a rational differential system. Theorem 2 establishes complete integrability within each sector between eigenvalue rays. Theorem 4 explains why continuity alone does not determine the state across an interior ray. The crossing algorithm obtains additional data by quadrature.
 
@@ -35,6 +39,8 @@ Finding such critical values requires evaluating the same joint distribution at 
 です。したがって、少なくとも一方が棄却する確率は 1 − F(x, y) です。B = diag(1, 1, 3, 3) とした[4次元の例](examples/joint_test.py)では、各検定の有意水準を5%にすると全体では **6.94%** になります。各検定を約 **3.54%** に調整すると、全体で5%になります。
 
 このような棄却点を探すには、同じ行列 B に対する同時分布を複数の点で評価します。ホロノミック勾配法（HGM）では、ある点の確率と補助量を初期値として微分方程式を解き、次の点の値を求めます。実装では B の相異なる固有値と各重複度を指定します。
+
+本手法は、[Koyama と Takemura（2016）](https://doi.org/10.1007/s00180-015-0625-3) のホロノミック勾配法の自然な拡張です。中心ガウスの場合に、カイ二乗変数の重み付き和の分布から、同じガウスベクトルに基づく二つの二次形式の同時分布へ計算対象を広げます。
 
 **主定理**　定理1で有理係数の微分方程式系を導き、定理2で固有値の境界線に挟まれた各領域内の完全可積分性を示します。定理4は、内部の境界線を越える際に連続性だけでは状態が一意に決まらない理由を明らかにします。実装では不足する情報を数値積分で補います。
 
