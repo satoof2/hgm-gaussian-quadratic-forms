@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.lake/
+node_modules/
+.DS_Store
+/build/
+/dist/
+[nN]otes/
+[nN]ote/
+tickets/
