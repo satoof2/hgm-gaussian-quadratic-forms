@@ -2,13 +2,19 @@
 
 [English paper (PDF)](paper/en/main.pdf) · [English source](paper/en/main.md) · [日本語論文 (PDF)](paper/ja/main.pdf) · [日本語原稿](paper/ja/main.md)
 
-For a standard Gaussian vector $G$, we compute the joint probability
+## Why compute a joint distribution?
+
+Two tests use the same sample. Each rejects 5% of the time under the null. **How often does at least one reject?** If both tests always reject together, the answer is 5%. If they are independent, it is 9.75%. The joint distribution tells us what happens for the statistics we actually use.
+
+Consider two statistics of a standard Gaussian vector $G$. The first sums the squared coordinates. The second gives more weight to some directions through a symmetric positive definite matrix $B$. For critical values $x,y$, the probability that neither test rejects is
 
 $$
 F(x,y)=\Pr\{G^\top G\le x,\ G^\top B G\le y\}.
 $$
 
-The two forms use the same Gaussian vector. The implementation takes the distinct eigenvalues of the symmetric matrix $B$ and their multiplicities. The first form is the squared norm.
+The overall rejection probability is $1-F(x,y)$. In the [four-dimensional example](examples/joint_test.py) with $B=\operatorname{diag}(1,1,3,3)$, setting both tests to 5% gives an overall level of **6.94%**. Setting each to about **3.54%** brings the overall level to 5%.
+
+Finding such critical values requires evaluating the same joint distribution at multiple points. The holonomic gradient method (HGM) carries the probability and auxiliary quantities from one point to the next by solving differential equations. The implementation takes the distinct eigenvalues of $B$ and their multiplicities.
 
 **Main results.** Theorem 1 gives a rational differential system. Theorem 2 establishes complete integrability within each sector between eigenvalue rays. Theorem 4 explains why continuity alone does not determine the state across an interior ray. The crossing algorithm obtains additional data by quadrature.
 
@@ -20,7 +26,19 @@ The two forms use the same Gaussian vector. The implementation takes the distinc
 
 ## ガウス二次形式の同時分布に対するホロノミック勾配法
 
-同じ標準ガウスベクトルから作る二つの二次形式が、それぞれの閾値以下になる確率を計算します。第一の形式はノルムの二乗です。第二の形式を定める対称行列は、相異なる固有値と各重複度で指定します。
+### なぜ同時分布を計算するのか
+
+同じ標本に二つの検定を適用します。帰無仮説が正しいとき、それぞれの検定が棄却する確率は5%です。**少なくとも一方が棄却する確率は何%でしょうか。** 必ず同時に棄却するなら5%、独立なら9.75%です。実際の検定でこの確率を求めるには、二つの統計量の同時分布を使います。
+
+標準ガウスベクトル $G$ の各成分の平方和と、正定値対称行列 $B$ で方向ごとに重みを付けた平方和を考えます。棄却点をそれぞれ $x,y$ とすると、どちらも棄却しない確率は
+
+$$
+F(x,y)=\Pr\{G^\top G\le x,\ G^\top B G\le y\}
+$$
+
+です。したがって、少なくとも一方が棄却する確率は $1-F(x,y)$ です。$B=\operatorname{diag}(1,1,3,3)$ とした[4次元の例](examples/joint_test.py)では、各検定の有意水準を5%にすると全体では **6.94%** になります。各検定を約 **3.54%** に調整すると、全体で5%になります。
+
+このような棄却点を探すには、同じ行列 $B$ に対する同時分布を複数の点で評価します。ホロノミック勾配法（HGM）では、ある点の確率と補助量を初期値として微分方程式を解き、次の点の値を求めます。実装では $B$ の相異なる固有値と各重複度を指定します。
 
 **主定理**　定理1で有理係数の微分方程式系を導き、定理2で固有値の境界線に挟まれた各領域内の完全可積分性を示します。定理4は、内部の境界線を越える際に連続性だけでは状態が一意に決まらない理由を明らかにします。実装では不足する情報を数値積分で補います。
 
@@ -40,14 +58,15 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip install -e .
+python examples/joint_test.py
 python examples/radial.py
 python examples/crossing.py
 python -W error -m unittest discover -s tests
 python -m benchmarks.check_results
 ```
 
-The first column is the CDF along $y=3.5x$. The second example crosses $y=3x$ at fixed $x=4$.<br>
-第1列が直線 $y=3.5x$ 上の同時分布関数です。二つ目の例では $x=4$ に固定して境界 $y=3x$ を横断します。
+In radial.py, the first column of the state array is the CDF along $y=3.5x$. The crossing.py example crosses $y=3x$ at fixed $x=4$.<br>
+radial.py の状態配列の第1列が直線 $y=3.5x$ 上の同時分布関数です。crossing.py では $x=4$ に固定して境界 $y=3x$ を横断します。
 
 ```python
 from hgm import radial_grid

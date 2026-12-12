@@ -1,10 +1,22 @@
 # Holonomic Gradient Method for the Joint Distribution of Gaussian Quadratic Forms
 
-**Abstract.** We study the probability that two quadratic forms in the same standard Gaussian vector lie below prescribed thresholds. When the first form is the squared norm, we construct a rational system with three state variables per distinct eigenvalue of the second form. We prove flatness after eliminating a linear constraint. At an interior eigenvalue ray, continuity leaves a local degree of freedom. Weighted direction densities supply the missing data. Experiments distinguish the cost of initialization from propagation and illustrate instability even away from a crossing.
+**Abstract.** When two tests use the same sample and either can trigger rejection, calibrating the overall significance level requires the probability that both statistics lie at or below their critical values. We develop a holonomic gradient method for evaluating the joint cumulative distribution function of the squared norm and a positive definite quadratic form of a standard Gaussian vector as both thresholds vary. We construct a rational differential system with three state variables per distinct eigenvalue of the second form and prove complete integrability after eliminating a linear constraint. At an interior singular boundary, continuity leaves a local degree of freedom. Weighted direction densities supply the missing data. Numerical experiments separate initialization and transport costs and examine how the direction of transport affects error amplification.
 
 ## 1. Introduction
 
-Suppose that one threshold varies while the other is fixed. Can we compute the next probability from the current state? Within a sector the system in Theorem 1 supplies both derivatives, and Theorem 2 makes the exact transport independent of the path. Theorem 4 identifies what fails at a sector boundary. We treat these three results as the main contributions. Theorem 3 constructs initial data and Theorem 5 gives a global distributional statement.
+Suppose we apply two tests to the same sample, each at the 5% significance level. Under the null hypothesis, how often will at least one test reject? If the tests always reject together, the answer is 5%. If they are independent, it is $1-0.95^2=0.0975$, or 9.75%. For tests based on the same sample, we need to account for the dependence between the statistics.
+
+For example, let a standardized vector of sample means $Z$ have distribution $N_n(0,I_n)$ under the null. The statistic $X=Z^\top Z$ gives equal weight to deviations in all directions. A second statistic $Y=Z^\top BZ$, with $B$ symmetric positive definite, can give more weight to selected directions. With critical values $x,y$, the overall probability of a Type I error is
+$$
+\Pr(X>x\ \text{or}\ Y>y)=1-F(x,y),\qquad F(x,y)=\Pr(X\le x,\ Y\le y).
+$$
+Both statistics use the same $Z$, so multiplying their marginal CDFs generally gives the wrong value of $F$.
+
+**Calibrating the critical values.** Take $n=4$ and $B=\operatorname{diag}(1,1,3,3)$. The sums of squares of the first and last pairs of coordinates, $R_1,R_2$, are independent chi-square variables with two degrees of freedom each. Then $X=R_1+R_2$ and $Y=R_1+3R_2$. Setting each upper-tail probability to 5% gives an overall rejection probability of about 6.94%. To obtain an overall level of 5% with equal marginal tails, we instead set each tail probability to about 3.54%. Conditioning on $R_2$ gives a one-dimensional integral for checking these values.
+
+Calibration requires repeated evaluations of $F$ at different thresholds for the same matrix $B$. The holonomic gradient method starts with the probability and auxiliary quantities at one point and solves differential equations in the thresholds to obtain their values at the next point. Which quantities suffice to continue the calculation? How can we cross a boundary where the coefficients become singular?
+
+Theorem 1 specifies the state and its derivatives in both thresholds. Theorem 2 establishes path independence of exact transport within a sector. Theorem 4 identifies the extra data needed to cross an interior boundary. These are the three main results. Theorem 3 constructs initial values and Theorem 5 gives a global distributional statement.
 
 ## 2. Related work
 
@@ -346,6 +358,8 @@ The three-dimensional fixed-y equations in `Examples.Three.system_lower` and `Ex
 ## 12. Discussion and limitations
 
 A single query can be answered by initialization at the target. Adding transport showed no general speed advantage here. Known knots also allow direct methods to split the interval and transform its endpoints. Exact path independence permits substantial path-dependent amplification of rounding errors. Minimal rank, explicit systems for general noncommuting pairs and end-to-end error bounds remain open.
+
+**Experimental design.** In rerandomization, suppose the difference $D_0$ in covariate means between groups is approximately $N(0,\Sigma)$ with $\Sigma$ positive definite. Imposing upper bounds on both squared Mahalanobis and squared Euclidean distances gives an approximate acceptance probability of $F(x,y)$ with $Z=\Sigma^{-1/2}D_0$ and $B=\Sigma$. The accuracy of this approximation for finite samples requires separate study.
 
 ## 13. Conclusion
 
